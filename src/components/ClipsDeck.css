@@ -1,0 +1,204 @@
+/* Baraja con pin: la sección se detiene y las cartas se abren en abanico
+   conforme avanzas; al subir se vuelven a cerrar. */
+.deck {
+  --p: 0;
+  position: relative;
+  height: 240vh;
+  background: var(--tinta);
+}
+.deck-stage {
+  position: sticky;
+  top: var(--hdr);
+  height: calc(100svh - var(--hdr));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(240, 89, 89, 0.18), transparent 60%),
+    var(--tinta);
+}
+.deck-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--beige);
+  text-align: center;
+}
+.deck-hint {
+  font-size: 0.9rem;
+  color: var(--beige-osc);
+  text-align: center;
+  opacity: clamp(0, calc((var(--p) - 0.4) / 0.2), 1);
+}
+
+.deck-hand {
+  --f: clamp(0, calc(var(--p) / 0.5), 1);
+  --fe: calc(var(--f) * (2 - var(--f)));
+  --dx: 170px;
+  position: relative;
+  width: 100%;
+  height: 340px;
+  margin-top: 1.6rem;
+}
+
+.deck-card {
+  position: absolute;
+  left: 50%; top: 0;
+  width: 190px; height: 300px;
+  margin-left: -95px;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  color: var(--blanco);
+  text-align: left;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+  transform:
+    translate(
+      calc(var(--t) * var(--fe) * var(--dx)),
+      calc(var(--t) * var(--t) * var(--fe) * 16px)
+    )
+    rotate(calc(var(--t) * (1.5deg + var(--fe) * 8deg)));
+  transition: translate 0.3s var(--easing), box-shadow 0.3s ease;
+  will-change: transform;
+}
+.deck-card:hover { translate: 0 -16px; box-shadow: 0 26px 48px rgba(0, 0, 0, 0.55); }
+.deck-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 52px; height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--cereza-osc);
+  padding-left: 3px;
+  transition: transform 0.3s var(--easing);
+}
+.deck-card:hover .deck-play { transform: scale(1.14); }
+.deck-cap {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 2.2rem 0.9rem 0.9rem;
+  font-family: var(--fuente-titular);
+  font-size: 0.95rem;
+  line-height: 1.12;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.deck-bg--1 { background: linear-gradient(160deg, var(--cereza), var(--tinta)); }
+.deck-bg--2 { background: linear-gradient(160deg, var(--cereza-osc), var(--tinta)); }
+.deck-bg--3 { background: linear-gradient(160deg, var(--beige-osc), var(--cereza-osc)); }
+.deck-bg--4 { background: linear-gradient(160deg, var(--acento), var(--tinta)); }
+.deck-bg--5 { background: linear-gradient(160deg, var(--cereza), var(--beige-osc)); }
+
+@media (max-width: 720px) {
+  .deck { height: 200vh; }
+  .deck-hand { --dx: 64px; height: 270px; }
+  .deck-card { width: 142px; height: 236px; margin-left: -71px; }
+  .deck-cap { font-size: 0.78rem; }
+}
+
+/* ---------- Visor a pantalla completa ---------- */
+.clipmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 16, 17, 0.92);
+  backdrop-filter: blur(6px);
+}
+.clipmodal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--blanco);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.clipmodal-close:hover { background: var(--cereza-osc); border-color: var(--cereza-osc); }
+
+.clipmodal-body {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  max-width: 100%;
+  padding: 0 3vw;
+}
+.clipmodal-nav {
+  flex-shrink: 0;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--blanco);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease;
+}
+.clipmodal-nav:hover { background: var(--cereza-osc); }
+
+.clipmodal-card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.clipmodal-video {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--tinta);
+  height: min(78vh, 640px);
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+.clipmodal-play {
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blanco);
+  color: var(--cereza-osc);
+  padding-left: 4px;
+}
+.clipmodal-info {
+  max-width: 280px;
+  color: var(--blanco);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.clipmodal-count { font-size: 0.8rem; font-weight: 700; color: var(--cereza-luz); }
+.clipmodal-info h3 { font-size: 1.9rem; }
+
+@media (max-width: 720px) {
+  .clipmodal-body { flex-direction: column; gap: 0.8rem; }
+  .clipmodal-nav { position: absolute; top: 40%; z-index: 2; }
+  .clipmodal-nav:first-child { left: 12px; }
+  .clipmodal-nav:last-child { right: 12px; }
+  .clipmodal-card { flex-direction: column; gap: 1rem; }
+  .clipmodal-video { height: min(58vh, 520px); }
+  .clipmodal-info { align-items: center; text-align: center; }
+  .clipmodal-info h3 { font-size: 1.3rem; }
+}
+
+.clipmodal-embed { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.btn-outline-light {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+  color: var(--blanco); border: 1.6px solid rgba(255,255,255,0.6); text-decoration: none;
+  transition: background 0.2s ease;
+}
+.btn-outline-light:hover { background: rgba(255,255,255,0.14); }

@@ -1,0 +1,159 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--tinta);
+  border-bottom: 3px solid var(--cereza);
+  transition: box-shadow 0.3s ease;
+}
+.site-header.is-scrolled { box-shadow: 0 8px 24px rgba(35,31,32,0.28); }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 6vw;
+  transition: padding 0.3s var(--easing);
+}
+.site-header.is-scrolled .header-inner {
+  padding: 0.15rem 6vw;
+}
+
+.logo-link { display: inline-flex; flex-shrink: 0; align-items: center; }
+
+.header-inner .logo-mark {
+  height: 66px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: height 0.3s var(--easing);
+}
+.site-header.is-scrolled .logo-mark { height: 46px; }
+
+@media (max-width: 480px) {
+  .header-inner .logo-mark { height: 48px; }
+  .site-header.is-scrolled .logo-mark { height: 38px; }
+}
+
+/* Brillo periódico sobre el logo: una franja delgada de luz que recorre
+   SOLO la tinta del logo (gracias a mask-image con el propio PNG como
+   plantilla), no el rectángulo transparente que lo rodea. */
+.logo-shine {
+  position: relative;
+  display: inline-flex;
+}
+
+.logo-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.95) 50%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 35% 100%;
+  background-position: -45% 0;
+
+  -webkit-mask-image: var(--logo-mask);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: var(--logo-mask);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+
+  animation: logo-shine-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes logo-shine-sweep {
+  0%   { background-position: -45% 0; }
+  16%  { background-position: 145% 0; }
+  100% { background-position: 145% 0; }
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2.1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--blanco);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.05rem;
+  position: relative;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -4px;
+  height: 2px;
+  background: var(--beige);
+  transition: right 0.25s var(--easing);
+}
+.nav-link:hover { opacity: 1; }
+.nav-link:hover::after,
+.nav-link.is-active::after { right: 0; }
+.nav-link.is-active { opacity: 1; }
+
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  background: transparent;
+  border: none;
+  color: var(--blanco);
+  cursor: pointer;
+  padding: 0;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .main-nav { display: none; }
+  .hamburger { display: flex; }
+
+  .mobile-nav {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 26%;
+    top: 0;
+    background: var(--cereza-osc);
+    padding: 6.5rem 2rem 2rem;
+    z-index: 99;
+  }
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.7rem;
+  }
+  .mobile-nav-link {
+    color: var(--blanco);
+    font-family: var(--fuente-titular);
+    font-size: 1.5rem;
+    font-weight: 700;
+    opacity: 0.82;
+  }
+  .mobile-nav-link.is-active { opacity: 1; color: var(--beige); }
+}
+
+@media (max-width: 480px) {
+  .mobile-nav { inset: 0; }
+}

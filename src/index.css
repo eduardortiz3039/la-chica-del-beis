@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap");
+
+/*
+  Paleta e identidad oficial de "La Chica del Beis"
+  (ver /docs/lcb_manualGrafico.pdf — Manual de Identidad Gráfica, agosto 2023)
+
+  Colores primarios: #231F20 (tinta) y #F05959 (cereza) — deben predominar.
+  Color secundario:  #FDF2D5 (beige/crema) — fondos, textos o gráficos secundarios.
+  Color de apoyo:    #6A71FF — uso menor, para destacar información o estados.
+
+  Tipografía de títulos oficial: "Intro Rust". No está disponible como fuente web
+  gratuita, así que aquí se usa "Fredoka" como sustituto de trazo redondeado y
+  peso similar. Si cuentan con la licencia de Intro Rust, se puede reemplazar
+  con @font-face sin tocar el resto del sitio (todo referencia var(--fuente-titular)).
+  Texto base: "Glacial Indifference" (paquete npm typeface-glacial-indifference, autoalojado). Subtítulos (.section-sub): Roboto Slab.
+*/
+:root {
+  --cereza: #F05959;
+  --cereza-osc: #D93B3B;
+  --cereza-luz: #F8B7B7;
+  --beige: #FDF2D5;
+  --beige-osc: #E8D5A8;
+  --blanco: #FFFFFF;
+  --tinta: #231F20;
+  --tinta-suave: #7F666C;
+  --acento: #6A71FF;
+  --acento-osc: #4750E0;
+
+  --fuente-titular: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+  --fuente-cuerpo: "Glacial Indifference", "Futura", "Century Gothic", sans-serif; /* textos */
+  --fuente-subtitulo: "Roboto Slab", Georgia, "Times New Roman", serif; /* subtítulos (sin cambio) */
+
+  --sombra: 0 18px 40px rgba(35, 31, 32, 0.14);
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --hdr: 56px; /* alto del header fijo: lo usa el motor de scroll */
+}
+@media (max-width: 480px) { :root { --hdr: 46px; } }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-cuerpo);
+  background: var(--beige);
+  color: var(--tinta);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titular);
+  font-weight: 700;
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: 0.002em;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: var(--fuente-cuerpo); }
+
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+img { max-width: 100%; display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--tinta);
+  color: var(--blanco);
+  padding: 10px 16px;
+  z-index: 300;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--cereza-osc);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+.section-head {
+  max-width: 620px;
+  margin: 0 0 2.6rem; /* alineado a la izquierda con el contenido */
+}
+.section-head h2 {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  color: var(--cereza-osc);
+  margin-bottom: 0.5rem;
+}
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cereza-osc);
+  margin-bottom: 0.7rem;
+}
+.section-eyebrow::before {
+  content: "";
+  width: 22px; height: 2px;
+  background: var(--cereza-osc);
+  display: inline-block;
+}
+.section-sub { font-family: var(--fuente-subtitulo); color: var(--tinta-suave); font-size: 1.02rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.7rem;
+  border-radius: 999px;
+  background-repeat: no-repeat;
+  background-position: left center;
+  transition:
+    transform 0.25s var(--easing),
+    box-shadow 0.25s ease,
+    background-size 0.4s var(--easing),
+    color 0.3s ease;
+}
+.btn-cereza {
+  background-color: var(--cereza-osc);
+  background-image: linear-gradient(var(--tinta), var(--tinta));
+  background-size: 0% 100%;
+  color: var(--blanco);
+}
+.btn-cereza:hover {
+  background-size: 100% 100%;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(35,31,32,0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  background-image: linear-gradient(var(--cereza-osc), var(--cereza-osc));
+  background-size: 0% 100%;
+  color: var(--cereza-osc);
+  border: 1.6px solid var(--cereza-osc);
+}
+.btn-outline:hover {
+  background-size: 100% 100%;
+  color: var(--blanco);
+  transform: translateY(-2px);
+}
+
+.page-fade {
+  min-height: 60vh;
+}

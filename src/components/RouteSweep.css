@@ -1,0 +1,26 @@
+.sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--tinta);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translateX(-101%);
+  animation: sweep-pass 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.sweep img {
+  width: min(160px, 36vw);
+  height: auto;
+  animation: sweep-mark 0.9s ease forwards;
+}
+@keyframes sweep-pass {
+  0% { transform: translateX(-101%); }
+  45%, 55% { transform: translateX(0); }
+  100% { transform: translateX(101%); }
+}
+@keyframes sweep-mark {
+  0%, 25% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(1.1); }
+}

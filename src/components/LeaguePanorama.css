@@ -1,0 +1,140 @@
+.panorama {
+  padding: 5rem 0 4.5rem;
+}
+
+.panorama-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.panorama-card {
+  background: var(--blanco);
+  padding: 2rem 1.7rem;
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  transition: box-shadow 0.3s ease;
+  border-top: 5px solid var(--cereza);
+}
+.panorama-card:hover { box-shadow: 0 22px 46px rgba(33,26,20,0.2); }
+
+.panorama-liga {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cereza-osc);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.7rem;
+}
+
+.panorama-card h3 {
+  font-size: 1.5rem;
+  color: var(--tinta);
+  margin-bottom: 0.7rem;
+}
+
+.panorama-card p {
+  font-size: 0.94rem;
+  color: var(--tinta-suave);
+  margin-bottom: 1.2rem;
+}
+
+.panorama-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cereza-osc);
+  background: var(--beige);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 1.4rem;
+}
+
+.panorama-table-wrap {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--beige-osc);
+}
+
+.panorama-table-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+.panorama-table-head h4 {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tinta);
+  margin: 0;
+}
+.panorama-table-head span {
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+
+.panorama-table {
+  width: 100%;
+  font-size: 0.82rem;
+}
+.panorama-table th, .panorama-table td {
+  padding: 0.45rem 0.3rem;
+  text-align: right;
+}
+.panorama-table th[scope="col"] {
+  color: var(--tinta-suave);
+  font-weight: 600;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+}
+.panorama-table th[scope="col"].col-team,
+.panorama-table th[scope="row"] { text-align: left; }
+.panorama-table th[scope="row"] {
+  font-weight: 600;
+  color: var(--tinta);
+  white-space: nowrap;
+}
+.team-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.panorama-table tbody tr:nth-child(odd) { background: var(--beige); }
+.panorama-table tbody tr.is-leader th,
+.panorama-table tbody tr.is-leader td { color: var(--cereza-osc); font-weight: 700; }
+
+.team-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-family: var(--fuente-titular);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--blanco);
+}
+.team-badge--cereza-osc { background: var(--cereza-osc); }
+.team-badge--tinta { background: var(--tinta); }
+.team-badge--acento-osc { background: var(--acento-osc); }
+.team-badge--beige-osc { background: var(--beige-osc); color: var(--tinta); }
+
+.panorama-card { display: flex; flex-direction: column; }
+
+@media (max-width: 920px) {
+  .panorama-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .panorama-table { font-size: 0.76rem; }
+  .panorama-table th, .panorama-table td { padding: 0.4rem 0.2rem; }
+}
+.team-badge--logo { background: #fff; object-fit: contain; width: 28px; height: 28px; padding: 1px; box-shadow: 0 0 0 1px rgba(35,31,32,0.12); }

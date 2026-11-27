@@ -1,0 +1,44 @@
+.media-section {
+  background: var(--blanco);
+  padding: 5rem 0 0;
+}
+
+.media-section .video-frame {
+  max-width: 980px;
+  margin: 0 auto 5rem;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--cereza) 0%, var(--cereza-osc) 100%);
+  display: flex;
+  align-items: flex-end;
+}
+.play-button {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--cereza-osc);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding-left: 4px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+}
+.video-caption {
+  position: relative;
+  z-index: 1;
+  color: var(--blanco);
+  padding: 1.2rem 1.4rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+  background: linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+  width: 100%;
+}
+.media-section .section-head { max-width: 980px; }

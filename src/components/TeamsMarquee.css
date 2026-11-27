@@ -1,0 +1,50 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  background: var(--tinta);
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  /* Difumina los bordes izquierdo/derecho para que los items entren y
+     salgan de la vista suavemente, no de golpe. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+/* Se detiene por completo al pasar el mouse, para que se pueda leer. */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fuente-titular);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--beige);
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+.marquee-item:hover { opacity: 1; }
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}

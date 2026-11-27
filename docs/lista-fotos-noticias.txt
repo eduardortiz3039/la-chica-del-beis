@@ -1,0 +1,13 @@
+FOTOS DE NOTICIAS — sube de 2 a 3 fotos por nota (JPG, 1920x1080, menos de 300 KB)
+foto-1 es la portada.
+
+public/media/noticias/mlb-cierre-patronal/
+  foto-1.jpg  foto-2.jpg  foto-3.jpg
+public/media/noticias/mlb-jojo-romero-padres/
+  foto-1.jpg  foto-2.jpg  foto-3.jpg
+public/media/noticias/mlb-arozarena-agencia-libre/
+  foto-1.jpg  foto-2.jpg  foto-3.jpg
+public/media/noticias/lmb-calendario-2027/
+  foto-1.jpg  foto-2.jpg  foto-3.jpg
+public/media/noticias/lmp-segunda-vuelta/
+  foto-1.jpg  foto-2.jpg  foto-3.jpg
